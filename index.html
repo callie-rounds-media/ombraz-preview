@@ -50,7 +50,7 @@
   #cord.inv{background:linear-gradient(180deg,transparent,rgba(243,238,227,.45) 10%,rgba(243,238,227,.45) 90%,transparent)}
   #cord.inv i{background:var(--sage)}
 
-  .slide{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:110px 28px;z-index:1}
+  .slide{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:110px 28px}
   .inner{width:100%;max-width:1280px;margin:0 auto;position:relative;z-index:3}
 
   h1,h2{font-family:"Fraunces",Georgia,serif;font-weight:300;letter-spacing:-.025em;line-height:1.02}
@@ -68,7 +68,7 @@
   /* photo slides: a wide print with the words on paper below it.
      Each print "develops" as it arrives: it starts washed out, like film coming up in the tray. */
   .shot{display:block;padding:14px 14px 0;min-height:0}
-  .frame{position:relative;overflow:hidden;height:66vh;height:66svh;background:var(--card);border-radius:3px}
+  .frame{position:relative;z-index:1;overflow:hidden;height:66vh;height:66svh;background:var(--card);border-radius:3px}
   .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
   .frame .wash{position:absolute;inset:0;background:var(--paper);z-index:2;opacity:0;pointer-events:none}
   html.gs .frame .wash{opacity:1}
@@ -82,7 +82,7 @@
   #hero .frame img{object-position:60% 40%}
   #c1 .frame img{object-position:40% 18%}
   #c2 .frame img{object-position:60% 30%}
-  #c3 .frame img{object-position:55% 8%}
+  #c3 .frame img{object-position:55% 12%}
   #hero .words{min-height:30vh;min-height:30svh;align-items:end}
   #hero h1{font-size:clamp(40px,5.6vw,96px)}
   .wx{display:inline-block;white-space:nowrap}
@@ -184,11 +184,32 @@
   html.st .slide{min-height:0}html.st .slide:not(.shot){height:810px}html.st .frame,html.st #hero .frame{height:540px}html.st .words,html.st #hero .words{min-height:250px}
   @media (max-width:640px){html.st .slide:not(.shot){height:auto}html.st .frame,html.st #hero .frame{height:430px}html.st .words,html.st #hero .words{min-height:0}}
   @media print{.r{opacity:1!important;transform:none!important}}
+  /* a pair of Ombraz that drops in on the hero, tumbles down the page and lands by the close */
+  #glayer{position:fixed;inset:0;z-index:2;overflow:hidden;pointer-events:none}
+  #gl{position:absolute;left:0;top:0;width:260px;height:130px;margin:-65px 0 0 -130px;opacity:0;will-change:transform,opacity}
+  #gl .spin{position:absolute;inset:0;will-change:transform;filter:drop-shadow(0 14px 18px rgba(61,57,53,.35))}
+  #gl img{width:100%;height:100%;object-fit:contain;max-width:none}
+  #gl .streaks{position:absolute;left:0;right:0;bottom:100%;height:150px;opacity:0}
+  #gl .streaks i{position:absolute;bottom:6px;width:1.5px;border-radius:2px;background:linear-gradient(0deg,rgba(110,123,103,.7),rgba(110,123,103,0))}
+  #gl .streaks i:nth-child(1){left:40px;height:90px}#gl .streaks i:nth-child(2){left:128px;height:140px}#gl .streaks i:nth-child(3){left:214px;height:80px}
+  #ghome{position:absolute;right:max(28px,6vw);top:22px;width:260px;height:130px;pointer-events:none}
+  #gslot{position:absolute;right:9%;top:50%;width:300px;height:300px;margin-top:-150px;border-radius:50%;z-index:1;pointer-events:none;
+    background:radial-gradient(circle,rgba(243,238,227,.16),rgba(243,238,227,0) 68%);opacity:.35;transition:opacity 1s}
+  #gslot.on{opacity:1}
+  #gslot b{position:absolute;left:50%;top:50%;width:260px;height:130px;margin:-65px 0 0 -130px}
+  @media(max-width:900px){
+    #ghome{position:relative;right:auto;top:auto;width:150px;height:75px;margin-top:18px}
+    #gslot{position:relative;order:2;right:auto;top:auto;margin:26px 0 0 -40px;width:240px;height:200px}
+    #gslot b{width:180px;height:90px;margin:-45px 0 0 -90px}
+  }
+  html.st #glayer{display:none}
+  html.st #ghome,html.st #gslot{background:url(img/shades.png) center/contain no-repeat;opacity:1}
+  html.st #gslot{background-size:260px auto}
 </style>
 </head>
 <body>
 <div class="bar"><span>Ombraz<span class="x">×</span>Callie Rounds</span><span>A collaboration proposal</span></div>
-<div id="cord" aria-hidden="true"><i class="a"></i><i class="b"></i></div>
+<div id="glayer" aria-hidden="true"><div id="gl"><div class="streaks"><i></i><i></i><i></i></div><div class="spin"><img src="img/shades.png" alt=""></div></div></div>
 
 <!-- 01 hero -->
 <section class="slide shot" id="hero">
@@ -196,6 +217,7 @@
   <div class="words">
     <h1><span class="splitc">Just try them on,</span> <br><span class="splitc it">in freefall.</span></h1>
     <p class="line fx">Sunglasses that won't slip or fall off, taken skydiving.</p>
+    <div id="ghome" aria-hidden="true"></div>
   </div>
 </section>
 
@@ -273,11 +295,7 @@
 
 <!-- 07 close -->
 <section class="slide" id="close">
-  <svg id="knot" viewBox="0 0 460 120" aria-hidden="true">
-    <path d="M10 60H450"/>
-    <g class="sl l"><rect x="150" y="50" width="12" height="20" rx="5"/></g>
-    <g class="sl r"><rect x="298" y="50" width="12" height="20" rx="5"/></g>
-  </svg>
+  <div id="gslot" aria-hidden="true"><b></b></div>
   <div class="inner">
     <div class="eyebrow r">In the new year</div>
     <h2 class="r d1">Let's get<br><span class="it">a chat going.</span></h2>
@@ -314,20 +332,51 @@
   if(st)return;
 
   /* the cord: its two sliders close up as you scroll, the way you tighten a pair of Ombraz */
-  var cord=$('#cord'),sa=$('#cord .a'),sb=$('#cord .b'),closeS=$('#close'),barEl=$('.bar'),topText=$$('.eyebrow,h1,h2,.line,.stats,.sign,.tiers,.frame');
+  var barEl=$('.bar'),topText=$$('.eyebrow,h1,h2,.line,.stats,.sign,.tiers,.frame');
   function onScroll(){
     var h=document.documentElement,max=h.scrollHeight-h.clientHeight,p=max>0?Math.max(0,Math.min(1,(window.scrollY||h.scrollTop)/max)):0;
-    var half=(cord.offsetHeight/2-10)*p;
-    sa.style.transform='translate3d(0,'+half+'px,0)';sb.style.transform='translate3d(0,'+(-half)+'px,0)';
     var hit=false;for(var k=0;k<topText.length;k++){var r=topText[k].getBoundingClientRect();if(r.width&&r.top<64&&r.bottom>6){hit=true;break}}
     barEl.classList.toggle('off',hit&&(window.scrollY||0)>8);
-    cord.classList.toggle('inv',closeS.getBoundingClientRect().top<innerHeight*.5);
   }
   addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
 
   /* split text */
   $$('.splitc').forEach(function(el){var g=el.classList.contains('it')?' it':'';el.classList.remove('it');
     el.innerHTML=el.textContent.split(' ').map(function(w){return '<span class="wx">'+w.split('').map(function(c){return '<span class="ch'+g+'">'+c+'</span>'}).join('')+'</span>'}).join(' ')});
+
+  /* the falling pair (adapted from the pass that falls through Kyle's Ikon deck) */
+  (function(){
+    var gl=$('#gl'),spin=$('#gl .spin'),streaks=$('#gl .streaks'),home=$('#ghome'),slot=$('#gslot b'),pad=$('#gslot'),GW=260;
+    var clamp=function(v){return v<0?0:v>1?1:v},ease=function(t){return t*t*(3-2*t)};
+    var t0=performance.now(),cx=0,cy=0,cs=1,first=true,lastY=scrollY,vel=0;
+    function c(el){var r=el.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2,s:r.width/GW}}
+    (function go(now){
+      requestAnimationFrame(go);if(document.hidden)return;
+      var vw=innerWidth,vh=innerHeight,y=scrollY,doc=document.documentElement.scrollHeight-vh,s=c(slot),h=c(home);
+      var tx,ty,ts,rz=0,rx=0,ry=0,k,streak=0;
+      if(reduced){var at=s.y>-200&&s.y<vh+200;tx=at?s.x:h.x;ty=at?s.y:h.y;ts=at?s.s:h.s;pad.classList.toggle('on',at);k=1}
+      else{
+        k=ease(clamp((vh*1.0-s.y)/(vh*.5)));if(y>=doc-2)k=1;
+        var intro=clamp((now-t0-700)/1100),e=1-Math.pow(1-intro,3);
+        var leave=ease(clamp(y/(vh*.6))),p=doc>0?y/doc:0,phone=vw<900,small=phone?.32:.5;
+        var wx=phone?vw-GW*small/2-10:vw*(.88+.05*Math.sin(p*Math.PI*6+.9));
+        var wy=vh*(.5+.18*Math.sin(p*Math.PI*4.4+1.2));
+        tx=h.x+(wx-h.x)*leave;ty=h.y+(wy-h.y)*leave-(1-e)*vh*.9;ts=h.s+(small-h.s)*leave;
+        tx+=(s.x-tx)*k;ty+=(s.y-ty)*k;ts+=(s.s-ts)*k;
+        var live=leave*(1-k);
+        rz=y*.3*live+(1-e)*-200;rx=Math.sin(y*.006)*35*live;ry=Math.cos(y*.004)*40*live;
+        if(!leave){rz+=Math.sin(now/1200)*4;ry=Math.sin(now/1000)*12}
+        vel+=((y-lastY)-vel)*.2;lastY=y;streak=clamp(Math.abs(vel)/26)*live*(vel>0?1:.35);
+        pad.classList.toggle('on',k>.98);
+      }
+      var f=(first||k>=.999||reduced)?1:.16;first=false;
+      cx+=(tx-cx)*f;cy+=(ty-cy)*f;cs+=(ts-cs)*f;
+      gl.style.opacity=(reduced||now-t0>700)?1:0;
+      gl.style.transform='translate3d('+cx.toFixed(1)+'px,'+cy.toFixed(1)+'px,0) scale('+cs.toFixed(3)+')';
+      spin.style.transform='perspective(700px) rotateZ('+rz.toFixed(1)+'deg) rotateX('+rx.toFixed(1)+'deg) rotateY('+ry.toFixed(1)+'deg)';
+      streaks.style.opacity=(Math.round(streak*20)/20);
+    })(t0);
+  })();
 
   /* GSAP scenes (the page still works if these files fail to load) */
   function boot(){
