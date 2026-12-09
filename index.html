@@ -135,6 +135,20 @@
   #knot .sl.l{transform:translateX(-120px)}#knot .sl.r{transform:translateX(120px)}
   .in #knot .sl{transform:none}
 
+
+  /* desktop concepts (Callie 9 Dec 2026): renders shown whole at 3:2 beside the words, sides alternating; phone keeps the stack */
+  @media (min-width:901px){
+    #c1,#c2,#c3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);align-items:center;gap:56px;max-width:1500px;margin:0 auto;padding:9vh 48px;min-height:100vh;min-height:100svh}
+    #c2{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+    #c1 .frame,#c2 .frame,#c3 .frame{height:auto;aspect-ratio:3/2}
+    #c1 .frame img,#c2 .frame img,#c3 .frame img{object-position:50% 50%}
+    #c1 .frame,#c3 .frame{order:2}#c1 .words,#c3 .words{order:1}
+    #c1 .words,#c2 .words,#c3 .words{display:block;min-height:0;padding:0;margin:0;max-width:none}
+    #c1 .words .line,#c2 .words .line,#c3 .words .line{margin-top:22px;justify-self:auto}
+    html.st #c1,html.st #c2,html.st #c3{min-height:0 !important}
+    html.st #c1 .frame,html.st #c2 .frame,html.st #c3 .frame{height:auto !important}
+    html.st #c1 .words,html.st #c2 .words,html.st #c3 .words{min-height:0 !important}
+  }
   @media (max-width:900px){
     .frame,#hero .frame{height:54vh;height:54svh}
     .words,#hero .words{min-height:0;display:block;padding:24px 20px 52px}
@@ -396,7 +410,7 @@
     /* every other print develops as it scrolls in, and drifts slightly */
     $$('.shot:not(#hero)').forEach(function(s){
       gsap.to(s.querySelector('.wash'),{opacity:0,ease:'none',scrollTrigger:{trigger:s,start:'top 85%',end:'top 25%',scrub:.6}});
-      gsap.fromTo(s.querySelector('.frame img'),{scale:1.12,yPercent:-2},{scale:1.02,yPercent:2,ease:'none',scrollTrigger:{trigger:s,start:'top bottom',end:'bottom top',scrub:true}});
+      gsap.fromTo(s.querySelector('.frame img'),{scale:innerWidth>900?1.04:1.12,yPercent:innerWidth>900?0:-2},{scale:innerWidth>900?1:1.02,yPercent:innerWidth>900?0:2,ease:'none',scrollTrigger:{trigger:s,start:'top bottom',end:'bottom top',scrub:true}});
     });
 
     addEventListener('load',function(){ScrollTrigger.refresh();onScroll()});
